@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasty Bites - Customer Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="customer-header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>Tasty Bites</span>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#menu" onclick="showMenu()">Menu</a></li>
+                    <li><a href="#reserve" onclick="showReservation()">Reserve Table</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="employee-login.html" class="employee-btn">Employee Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h1>Welcome to Tasty Bites</h1>
+            <p>Experience the finest dining with our exquisite menu and excellent service</p>
+            <button class="cta-btn" onclick="showReservation()">
+                <i class="fas fa-calendar-check"></i>
+                Book a Table Now
+            </button>
+        </div>
+    </section>
+
+    <!-- Menu Preview Section -->
+    <section class="menu-preview" id="menu-preview">
+        <div class="container">
+            <h2>Our Menu Categories</h2>
+            <div class="category-grid" id="categoryGrid">
+                <!-- Categories will be loaded here -->
+            </div>
+            <button class="view-full-menu-btn" onclick="showMenu()">View Full Menu</button>
+        </div>
+    </section>
+
+    <!-- Full Menu Modal -->
+    <div class="modal" id="menuModal">
+        <div class="modal-content large">
+            <span class="close" onclick="closeModal('menuModal')">&times;</span>
+            <h2>Our Complete Menu</h2>
+            <div class="menu-filters">
+                <button class="filter-btn active" onclick="filterMenu('all')">All</button>
+                <button class="filter-btn" onclick="filterMenu('Appetizer')">Appetizers</button>
+                <button class="filter-btn" onclick="filterMenu('Main Course')">Main Course</button>
+                <button class="filter-btn" onclick="filterMenu('Dessert')">Desserts</button>
+                <button class="filter-btn" onclick="filterMenu('Beverages')">Beverages</button>
+            </div>
+            <div class="menu-grid" id="menuGrid">
+                <!-- Menu items will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Reservation Modal -->
+    <div class="modal" id="reservationModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('reservationModal')">&times;</span>
+            <h2>Reserve Your Table</h2>
+            <form id="reservationForm" onsubmit="submitReservation(event)">
+                <div class="form-group">
+                    <label for="customerName">Full Name</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerPhone">Phone Number</label>
+                    <input type="tel" id="customerPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerEmail">Email</label>
+                    <input type="email" id="customerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="guests">Number of Guests</label>
+                    <select id="guests" required>
+                        <option value="">Select guests</option>
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="5">5 Guests</option>
+                        <option value="6">6 Guests</option>
+                        <option value="7">7 Guests</option>
+                        <option value="8">8+ Guests</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reservationDate">Date</label>
+                    <input type="date" id="reservationDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="reservationTime">Time</label>
+                    <input type="time" id="reservationTime" required>
+                </div>
+                <button type="submit" class="submit-btn">Confirm Reservation</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/customer.js"></script>
+</body>
+</html>

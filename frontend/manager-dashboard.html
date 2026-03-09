@@ -1,0 +1,376 @@
+<!-- manager-dashboard.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard - Tasty Bites</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-utensils"></i>
+                    <span>Tasty Bites</span>
+                </div>
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="managerName">Manager</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#overview" class="nav-item active" onclick="showSection('overview')">
+                            <i class="fas fa-chart-line"></i> Dashboard Overview
+                        </a></li>
+                    <li><a href="#employees" class="nav-item" onclick="showSection('employees')">
+                            <i class="fas fa-users"></i> Manage Employees
+                        </a></li>
+                    <li><a href="#menu-management" class="nav-item" onclick="showSection('menu-management')">
+                            <i class="fas fa-clipboard-list"></i> Manage Menu Items
+                        </a></li>
+                    <li><a href="#reservations" class="nav-item" onclick="showSection('reservations')">
+                            <i class="fas fa-calendar-alt"></i> Table Reservations
+                        </a></li>
+                    <li><a href="#orders" class="nav-item" onclick="showSection('orders')">
+                            <i class="fas fa-shopping-cart"></i> Orders
+                        </a></li>
+                    <li><a href="#payments" class="nav-item" onclick="showSection('payments')">
+                            <i class="fas fa-credit-card"></i> Payments
+                        </a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="index.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Overview -->
+            <div id="overview" class="content-section active">
+                <div class="section-header">
+                    <h1>Dashboard Overview</h1>
+                    <div class="date-time" id="currentDateTime"></div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <div class="stat-info">
+                            <h3 id="todayReservations">0</h3>
+                            <p>Today's Reservations</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-shopping-cart"></i>
+                        <div class="stat-info">
+                            <h3 id="activeOrders">0</h3>
+                            <p>Active Orders</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-table"></i>
+                        <div class="stat-info">
+                            <h3 id="availableTables">0</h3>
+                            <p>Available Tables</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-rupee-sign"></i>
+                        <div class="stat-info">
+                            <h3 id="todaySales">₹0</h3>
+                            <p>Today's Sales</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <div class="charts-section">
+                    <div class="chart-container">
+                        <h3>Sales Trend (Past 7 Days)</h3>
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                </div> -->
+            </div>
+
+            <div id="reservations" class="content-section">
+                <div class="section-header">
+                    <h1>Table Reservations</h1>
+                    <select id="sortReservations" onchange="loadReservations(this.value)">
+                        <option value="desc">Newest First</option>
+                        <option value="asc">Oldest First</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Customer</th>
+                                <th>Phone</th>
+                                <th>Guests</th>
+                                <th>Date & Time</th>
+                                <th>Table</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reservationsTable">
+                            <!-- Reservations will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Edit Reservation Modal -->
+            <div class="modal" id="editReservationModal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal('editReservationModal')">&times;</span>
+                    <h2>Edit Reservation</h2>
+                    <form id="editReservationForm" onsubmit="updateReservation(event)">
+                        <input type="hidden" id="editReservationId">
+                        <div class="form-group">
+                            <label for="editGuests">Guests</label>
+                            <input type="number" id="editGuests" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editDate">Date</label>
+                            <input type="date" id="editDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editTime">Time</label>
+                            <input type="time" id="editTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editStatus">Status</label>
+                            <select id="editStatus" required>
+                                <option value="pending">Pending</option>
+                                <option value="confirmed">Confirmed</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="submit-btn">Update Reservation</button>
+                    </form>
+                </div>
+            </div>
+
+
+            <!-- Menu Management Section -->
+            <div id="menu-management" class="content-section">
+                <div class="section-header">
+                    <h1>Menu Management</h1>
+                    <button class="add-btn" onclick="showAddMenuItem()">
+                        <i class="fas fa-plus"></i> Add Menu Item
+                    </button>
+                </div>
+                <div class="menu-management-grid" id="menuManagementGrid">
+                    <!-- Menu items will be loaded here -->
+                </div>
+            </div>
+            <div class="modal" id="editMenuItemModal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal('editMenuItemModal')">&times;</span>
+                    <h2>Edit Menu Item</h2>
+                    <form id="editMenuItemForm" onsubmit="updateMenuItem(event)">
+                        <input type="hidden" id="editMenuItemId">
+                        <div class="form-group">
+                            <label for="editItemName">Name</label>
+                            <input type="text" id="editItemName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editItemPrice">Price</label>
+                            <input type="number" id="editItemPrice" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editItemCategory">Category</label>
+                            <input type="text" id="editItemCategory" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editItemDescription">Description</label>
+                            <textarea id="editItemDescription" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="editItemImageUrl">Image URL</label>
+                            <input type="text" id="editItemImageUrl">
+                        </div>
+                        <div class="form-group">
+                            <label for="editItemAvailable">Available</label>
+                            <input type="checkbox" id="editItemAvailable">
+                        </div>
+                        <button type="submit" class="submit-btn">Update Menu Item</button>
+                    </form>
+                </div>
+            </div>
+            <!-- Add Menu Item Modal -->
+            <div class="modal" id="addMenuItemModal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal('addMenuItemModal')">&times;</span>
+                    <h2>Add Menu Item</h2>
+                    <form id="addMenuItemForm" >
+                        <div class="form-group">
+                            <label for="addItemName">Name</label>
+                            <input type="text" id="addItemName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="addItemPrice">Price</label>
+                            <input type="number" id="addItemPrice" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="addItemCategory">Category</label>
+                            <input type="text" id="addItemCategory" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="addItemDescription">Description</label>
+                            <textarea id="addItemDescription" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="addItemImageUrl">Image URL</label>
+                            <input type="text" id="addItemImageUrl">
+                        </div>
+                        <div class="form-group">
+                            <label for="addItemAvailable">Available</label>
+                            <input type="checkbox" id="addItemAvailable" checked>
+                        </div>
+                        <button type="submit" class="submit-btn">Add Menu Item</button>
+                    </form>
+                </div>
+            </div>
+
+
+
+            <!-- Other sections (employees, orders, payments, reports, settings) -->
+            <div id="employees" class="content-section">
+                <div class="section-header">
+                    <h1>Employee Management</h1>
+                    <button class="add-btn" onclick="showAddEmployeeModal()">
+                        <i class="fas fa-plus"></i> Add Employee
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="employeesTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Role</th>
+                                <th>Hire Date</th>
+                                <th>Username</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Employees will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Add/Edit Employee Modal -->
+            <div class="modal" id="employeeModal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal('employeeModal')">&times;</span>
+                    <h2 id="employeeModalTitle">Add Employee</h2>
+                    <form id="employeeForm" onsubmit="saveEmployee(event)">
+                        <input type="hidden" id="employeeId">
+                        <div class="form-group">
+                            <label for="employeeName">Name</label>
+                            <input type="text" id="employeeName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="employeePhone">Phone</label>
+                            <input type="tel" id="employeePhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="employeeRole">Role</label>
+                            <select id="employeeRole" required>
+                                <option value="manager">Manager</option>
+                                <option value="counter_attendant">Counter Attendant</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="employeeHireDate">Hire Date</label>
+                            <input type="date" id="employeeHireDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="employeeUsername">Username</label>
+                            <input type="text" id="employeeUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="employeePassword">Password</label>
+                            <input type="password" id="employeePassword" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Save</button>
+                    </form>
+                </div>
+            </div>
+
+
+            <div id="orders" class="content-section">
+                <div class="section-header">
+                    <h1>Order Management</h1>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Total Price</th>
+                                <th>Status</th>
+                                <th>Order Time</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTable">
+                            <!-- Orders will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+
+            <div id="payments" class="content-section">
+                <div class="section-header">
+                    <h1>Payment Management</h1>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Payment ID</th>
+                                <th>Order ID</th>
+                                <th>Payment Method</th>
+                                <th>Time</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentsTable">
+                            <!-- Payments will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+
+
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/manager.js"></script>
+</body>
+
+</html>

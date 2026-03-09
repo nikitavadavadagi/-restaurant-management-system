@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasty Bites Restaurant</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="landing-container">
+        <div class="hero-section">
+            <div class="overlay"></div>
+            <div class="hero-content">
+                <div class="logo">
+                    <i class="fas fa-utensils"></i>
+                    <h1>Tasty Bites</h1>
+                </div>
+                <p class="tagline">Experience Fine Dining at Its Best</p>
+                
+                <div class="user-selection">
+                    <h2>Welcome! How would you like to continue?</h2>
+                    <div class="user-options">
+                        <div class="user-card" onclick="goToCustomerDashboard()">
+                            <i class="fas fa-user"></i>
+                            <h3>I'm a Customer</h3>
+                            <p>Browse menu, make reservations, and enjoy dining</p>
+                        </div>
+                        <div class="user-card" onclick="goToEmployeeLogin()">
+                            <i class="fas fa-id-badge"></i>
+                            <h3>I'm an Employee</h3>
+                            <p>Access employee dashboard and manage operations</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
